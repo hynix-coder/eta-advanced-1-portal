@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>طلب تصحيح فاتورة إلكترونية — ETA Advanced 1</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f1f5f9; color: #0f172a; line-height: 1.65; }
+    .wrap { max-width: 680px; margin: 28px auto; padding: 0 16px; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 28px rgba(15,23,42,0.08); }
+    .hdr { background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%); color: #fff; padding: 20px 22px; border-bottom: 4px solid #f59e0b; }
+    .hdr .tag { display: inline-block; background: #f59e0b; color: #0f172a; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+    .hdr h1 { margin: 2px 0; font-size: 20px; }
+    .hdr p { margin: 0; font-size: 13px; color: #d1fae5; }
+    .body { padding: 20px 22px; }
+    .deadline-box { background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .deadline-box strong { color: #92400e; }
+    .timer { background: #dc2626; color: #fff; padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+    .field { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 10px 12px; }
+    .field span { display: block; font-size: 12px; color: #64748b; }
+    .field strong { font-size: 14px; color: #0f172a; word-break: break-word; }
+    .reason-box { background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+    .reason-box strong { color: #991b1b; display: block; margin-bottom: 4px; }
+    .steps { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; }
+    .steps h3 { margin: 0 0 6px; font-size: 14.5px; color: #047857; }
+    .steps ol { margin: 0; padding-right: 18px; font-size: 13.5px; }
+    .viral-cta { background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%); border: 1.5px solid #10b981; border-radius: 12px; padding: 14px 16px; text-align: center; }
+    .viral-cta h3 { margin: 0 0 4px; font-size: 15px; color: #065f46; }
+    .viral-cta p { margin: 0 0 10px; font-size: 13px; color: #334155; }
+    .btn { display: inline-block; background: #059669; color: #fff; text-decoration: none; padding: 9px 18px; border-radius: 8px; font-weight: 800; font-size: 13.5px; }
+    .foot { text-align: center; font-size: 11.5px; color: #64748b; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="hdr">
+        <span class="tag">إشعار مراجعة فاتورة إلكترونية</span>
+        <h1>طلب تصحيح مستند ضريبي قبل إغلاق المهلة</h1>
+        <p id="senderText">مرسل من: مكتب المحاسبة / إدارة المراجعة</p>
+      </div>
+      <div class="body">
+        <div class="deadline-box">
+          <div><strong>مهلة الإلغاء أو الرفض على البوابة (7 أيام):</strong> <span id="deadlineDate">—</span></div>
+          <span class="timer" id="countdownPill">جاري الحساب...</span>
+        </div>
+
+        <div class="grid">
+          <div class="field"><span>رقم الفاتورة / الداخلي</span><strong id="invId" dir="ltr">—</strong></div>
+          <div class="field"><span>تاريخ الإصدار</span><strong id="issueDate" dir="ltr">—</strong></div>
+          <div class="field"><span>قيمة الضريبة المعرضة للخطر</span><strong id="taxAmount">—</strong></div>
+          <div class="field"><span>الحالة الحالية على البوابة</span><strong id="invStatus">—</strong></div>
+        </div>
+
+        <div class="reason-box">
+          <strong>سبب طلب التصحيح:</strong>
+          <div id="fixReason">يرجى مراجعة بيانات الفاتورة وإصدار إشعار دائن/مدين أو إعادة الإصدار بالبيانات الصحيحة.</div>
+        </div>
+
+        <div class="steps">
+          <h3>خطوات التصحيح السريعة من حسابكم على بوابة الضرائب:</h3>
+          <ol>
+            <li>افتح بوابة الفاتورة الإلكترونية (<code>invoicing.eta.gov.eg</code>) وابحث برقم الفاتورة الموضح أعلاه.</li>
+            <li>إذا كانت الفاتورة ما زالت ضمن مهلة الـ 7 أيام، قم بإلغائها وإصدار فاتورة بديلة صحيحة؛ أو أصدر إشعاراً دائناً/مديناً مربوطاً بـ UUID الفاتورة الأصلية.</li>
+            <li>أبلغ المحاسب أو المرسل فور الانتهاء لضمان اعتماد الفاتورة في إقرار ضريبة القيمة المضافة.</li>
+          </ol>
+        </div>
+
+        <div class="viral-cta">
+          <h3>هل تريد فحص فواتير شركتك مجاناً قبل الفحص الضريبي؟</h3>
+          <p>اكتشف الفواتير المرفوضة، وأخطاء نموذج 41، ومخاطر ضريبة المدخلات في ثوانٍ عبر منظومة <strong>ETA Advanced 1</strong>.</p>
+          <a class="btn" href="https://hynix-coder.github.io/eta-advanced-1-portal/">تعرّف على ETA Advanced 1 ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot">© 2026 A7MED.BAKRY — أداة تقنية مساعدة مستقلة متوافقة مع معايير الفوترة الإلكترونية.</div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        const raw = new URLSearchParams(location.search).get('d');
+        if (!raw) return;
+        const b64 = raw.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonStr = decodeURIComponent(escape(atob(b64)));
+        const d = JSON.parse(jsonStr);
+        if (d.s) document.getElementById('senderText').textContent = 'مرسل من: ' + d.s;
+        if (d.id) document.getElementById('invId').textContent = d.id;
+        if (d.dt) document.getElementById('issueDate').textContent = d.dt;
+        if (d.tx) document.getElementById('taxAmount').textContent = d.tx + ' ج.م';
+        if (d.st) document.getElementById('invStatus').textContent = d.st;
+        if (d.r) document.getElementById('fixReason').textContent = d.r;
+
+        if (d.dt) {
+          const issuedMs = Date.parse(d.dt);
+          if (!Number.isNaN(issuedMs)) {
+            const dlMs = issuedMs + 7 * 86400000;
+            document.getElementById('deadlineDate').textContent = new Date(dlMs).toLocaleDateString('ar-EG');
+            const diffDays = Math.ceil((dlMs - Date.now()) / 86400000);
+            const pill = document.getElementById('countdownPill');
+            if (diffDays > 0) pill.textContent = 'متبقي ' + diffDays + ' يوم';
+            else {
+              pill.textContent = 'انتهت مهلة الإلغاء — يلزم إشعار دائن';
+              pill.style.background = '#991b1b';
+            }
+          }
+        }
+      } catch {}
+    })();
+  </script>
+</body>
+</html>
