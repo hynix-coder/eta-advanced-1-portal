@@ -134,7 +134,7 @@ el('dlStartBtn').addEventListener('click', async () => {
     el('dlRemaining').textContent = `${data.remainingDownloads} متبقي من ${data.maxDownloads}`;
     startLinkCountdown(data.expiresInSec || 600);
     const activeLink = data.signedDownloadUrl || data.downloadUrl;
-    if (data.downloadUrl && activeLink) {
+    if (activeLink) {
       box.innerHTML = `✓ تم إصدار رابط تحميل موقّع للعميل <strong>${data.clientCode}</strong> (<code dir="ltr">${data.fileName}</code>) صالح لمدة 10 دقائق. <a href="${activeLink}" target="_blank" rel="noopener">اضغط هنا إذا لم يبدأ التنزيل تلقائياً</a>`;
       box.className = 'alert alert-success';
       const a = document.createElement('a');
