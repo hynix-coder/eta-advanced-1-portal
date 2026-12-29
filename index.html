@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة التحميل والتحديث الآمن — ETA ADVANCED 1</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div class="shell">
+    <header class="hdr">
+      <div class="brand">
+        <div class="logo-svg" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 128 128" fill="none">
+            <rect x="6" y="6" width="116" height="116" rx="28" fill="#0F172A" stroke="#059669" stroke-width="6"/>
+            <path d="M30 14H98" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M34 30C34 26.7 36.7 24 40 24H72L92 44V92C92 95.3 89.3 98 86 98H40C36.7 98 34 95.3 34 92V30Z" fill="#FFFFFF"/>
+            <rect x="44" y="42" width="20" height="6" rx="3" fill="#0F172A"/>
+            <rect x="44" y="56" width="36" height="6" rx="3" fill="#94A3B8"/>
+            <circle cx="88" cy="86" r="24" fill="#059669" stroke="#F59E0B" stroke-width="5"/>
+            <path d="M77 86.5L84.5 94L100 78.5" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>ETA ADVANCED 1</h1>
+          <p>منصة تسليم النسخ المرقّمة والتحديث الآمن لبوابة الفواتير الإلكترونية</p>
+        </div>
+      </div>
+      <div class="hdr-badges">
+        <span class="badge badge-gold">V.1 • الإصدار الموثّق</span>
+        <span class="badge badge-glass">SHA-256 Verified</span>
+      </div>
+    </header>
+
+    <main class="layout-grid">
+      <section class="main-col">
+        <div id="dlLoginCard" class="card glass-card">
+          <div class="card-head">
+            <span class="pill-tag">دخول آمن</span>
+            <h2>تسجيل دخول العميل</h2>
+            <p class="muted">أدخل بيانات اشتراكك للوصول إلى نسختك الخاصة المرقّمة مائياً وتوثيق جهازك تلقائياً.</p>
+          </div>
+          <form id="dlLoginForm" class="stack">
+            <label>اسم المستخدم
+              <input type="text" id="dlUser" dir="ltr" placeholder="username" required autocomplete="username" />
+            </label>
+            <label>كلمة المرور
+              <input type="password" id="dlPass" dir="ltr" placeholder="••••••••" required autocomplete="current-password" />
+            </label>
+            <div id="dlLoginErr" class="alert alert-danger hidden"></div>
+            <button type="submit" class="btn btn-primary">دخول إلى بوابة التحميل ←</button>
+          </form>
+        </div>
+
+        <div id="dlPortalCard" class="card glass-card hidden">
+          <div class="row-between">
+            <div>
+              <h2 id="dlWelcome">مرحباً بك</h2>
+              <div class="muted">رقم العميل الفريد: <span id="dlClientCode" class="code-pill" dir="ltr">—</span></div>
+            </div>
+            <button id="dlLogoutBtn" type="button" class="btn btn-outline">خروج</button>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-box"><span>حالة الاشتراك</span><strong id="dlState">—</strong></div>
+            <div class="info-box"><span>تاريخ الانتهاء</span><strong id="dlExpiry" dir="ltr">—</strong></div>
+            <div class="info-box"><span>التحميلات المتبقية</span><strong id="dlRemaining">—</strong></div>
+          </div>
+
+          <div class="device-box">
+            <strong>معلومات الجهاز الموثّقة مع الطلب:</strong>
+            <div id="dlSpecsPreview" class="muted" dir="ltr"></div>
+          </div>
+
+          <div id="dlCountdownBox" class="alert alert-success hidden" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span>⏳ صلاحية الرابط الموقّع (مقيّد بجهازك):</span>
+            <strong id="dlTimerText" dir="ltr" style="font-size:16px;">10:00</strong>
+          </div>
+          <div id="dlMsg" class="alert hidden"></div>
+          <button id="dlStartBtn" type="button" class="btn btn-emerald">⬇ تحميل نسختي الخاصة الآن (صالح 10 دقائق)</button>
+
+          <div class="steps-box">
+            <strong>خطوات التثبيت أو التحديث في 30 ثانية:</strong>
+            <ol>
+              <li>فك ضغط الملف المُحمّل في مجلد الإضافة الثابت على جهازك.</li>
+              <li>افتح <code dir="ltr">chrome://extensions</code> وفعّل <strong>وضع المطوّر (Developer mode)</strong>.</li>
+              <li>للعميل الجديد: اختر <strong>Load unpacked</strong> وحدد المجلد. للتحديث: اضغط أيقونة إعادة التحميل <code dir="ltr">↻</code> ثم حدّث بوابة الضرائب (<code dir="ltr">Ctrl+F5</code>).</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-col">
+        <div class="card feature-card">
+          <h3>مزايا حزمة ETA ADVANCED 1</h3>
+          <ul class="feat-list">
+            <li><strong>نموذج 41 (خصم وتحصيل):</strong> دعم كامل لأكواد <code>W001–W016</code>، ترقيم المسلسل تلقائياً، ووضع الرفع المباشر لـ SAP.</li>
+            <li><strong>التصدير الجماعي الفائق:</strong> Excel، PDF، XML/JSON ZIP، وHTML تفاعلي لمئات الفواتير والإيصالات.</li>
+            <li><strong>المدقق الضريبي والمطابقة الآلية:</strong> فحص سحابي ذكي ومقارنة فورية مع دفاتر الشركة.</li>
+            <li><strong>ETA ERP + الشات اللحظي:</strong> إدارة متكاملة وتواصل مباشر بالصور مع الدعم الفني.</li>
+            <li><strong>حماية وتحقق SHA-256:</strong> كل نسخة مرقّمة برقم عميل فريد ومحميّة ضد التلاعب.</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      «© 2026 A7MED.BAKRY — الكود ملك خاص، ممنوع إعادة نشره أو استخدامه لبناء أدوات مشابهة.»
+    </footer>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
